@@ -1383,8 +1383,7 @@ function createApples() {
 
 
   // =========================================================
-  // TREE FRUIT POSITIONS
-  // Apples + oranges
+  // APPLE + ORANGE POSITIONS
   // =========================================================
 
   let treePositions = [
@@ -1416,47 +1415,44 @@ function createApples() {
 
 
   // =========================================================
-  // BUSH FRUIT POSITIONS
-  // Strawberry + blueberry
+  // STRAWBERRY + BLUEBERRY POSITIONS
   //
-  // These are intentionally concentrated toward the center
-  // of the bush so fruit cannot float outside the leaves.
+  // These positions are deliberately kept toward the center
+  // of the bush so none of the fruit floats outside the leaves.
   // =========================================================
 
   let bushPositions = [
 
     [-0.27, -0.15],
-    [-0.08, -0.20],
-    [ 0.12, -0.18],
-    [ 0.28, -0.12],
+    [-0.09, -0.19],
+    [0.10, -0.18],
+    [0.27, -0.13],
 
-    [-0.34,  0.00],
-    [-0.15, -0.02],
-    [ 0.05,  0.00],
-    [ 0.24,  0.01],
+    [-0.34, -0.01],
+    [-0.17, -0.04],
+    [0.02, -0.05],
+    [0.20, -0.02],
 
-    [-0.28,  0.14],
-    [-0.08,  0.13],
-    [ 0.13,  0.14],
-    [ 0.31,  0.12],
+    [-0.27, 0.10],
+    [-0.08, 0.09],
+    [0.11, 0.09],
+    [0.29, 0.08],
 
-    [-0.18,  0.25],
-    [ 0.02,  0.24],
-    [ 0.21,  0.23],
+    [-0.18, 0.18],
+    [0.00, 0.17],
+    [0.19, 0.17],
 
-    [ 0.00, -0.09]
+    [0.00, -0.12]
 
   ];
 
 
   let isBushFruit =
-
     selectedFruit === "strawberry" ||
     selectedFruit === "blueberry";
 
 
   let positions =
-
     isBushFruit
       ? bushPositions.slice()
       : treePositions.slice();
@@ -1483,10 +1479,6 @@ function createApples() {
     getAppleSize();
 
 
-  // =========================================================
-  // CREATE EACH FRUIT
-  // =========================================================
-
   for (
     let i = 0;
     i < total;
@@ -1502,26 +1494,27 @@ function createApples() {
 
 
     // ========================================================
-    // STRAWBERRY / BLUEBERRY BUSH
+    // STRAWBERRIES + BLUEBERRIES
     // ========================================================
 
     if (isBushFruit) {
 
       /*
-        These dimensions intentionally match the actual
-        visible bush much more closely.
-
-        The important difference is that we position fruit
-        relative to the bush itself instead of using the
-        full tree canopy height.
+        Match the bush dimensions already used by
+        drawStrawberryPlants() and drawBlueberryBush().
       */
 
       let bushW =
-        dimensions.canopyW * 0.78;
+        dimensions.canopyW * 0.90;
 
+
+      /*
+        The visible bush is much shorter than the tree canopy,
+        so berry placement uses its own smaller height.
+      */
 
       let bushH =
-        dimensions.canopyH * 0.48;
+        dimensions.canopyH * 0.56;
 
 
       let bushCenterX =
@@ -1529,71 +1522,50 @@ function createApples() {
 
 
       let bushCenterY =
-
         getGroundY() -
-
-        bushH * 0.58;
+        bushH * 0.48;
 
 
       x =
-
         bushCenterX +
-
         p[0] *
         bushW;
 
 
       y =
-
         bushCenterY +
-
         p[1] *
         bushH;
 
 
       // ======================================================
-      // EXTRA SAFETY LIMITS
+      // SAFETY BOUNDARIES
       // ======================================================
 
       /*
-        Even if screen dimensions change dramatically,
-        fruit cannot escape above/below the leafy region.
+        These limits provide an extra safeguard on unusual
+        screen sizes. Even after resizing the browser, berries
+        cannot be positioned above or below the leafy area.
       */
 
-      let topLimit =
-
-        bushCenterY -
-
-        bushH * 0.36;
-
-
-      let bottomLimit =
-
-        bushCenterY +
-
-        bushH * 0.30;
-
-
-      y =
-        constrain(
-          y,
-          topLimit,
-          bottomLimit
-        );
-
-
       let leftLimit =
-
         bushCenterX -
-
-        bushW * 0.40;
+        bushW * 0.38;
 
 
       let rightLimit =
-
         bushCenterX +
+        bushW * 0.38;
 
-        bushW * 0.40;
+
+      let topLimit =
+        bushCenterY -
+        bushH * 0.25;
+
+
+      let bottomLimit =
+        bushCenterY +
+        bushH * 0.20;
 
 
       x =
@@ -1603,27 +1575,31 @@ function createApples() {
           rightLimit
         );
 
+
+      y =
+        constrain(
+          y,
+          topLimit,
+          bottomLimit
+        );
+
     }
 
 
     // ========================================================
-    // APPLE / ORANGE TREE
+    // APPLES + ORANGES
     // ========================================================
 
     else {
 
       x =
-
         tree.treeX +
-
         p[0] *
         dimensions.canopyW;
 
 
       y =
-
         tree.treeY +
-
         p[1] *
         dimensions.canopyH;
     }
@@ -7843,30 +7819,32 @@ function getGameControlLayout() {
 
   let gap =
     constrain(
-      width * 0.014,
-      8,
-      14
+      width * 0.012,
+      6,
+      12
     );
 
 
-  // NARROW SCREEN
-  if (isNarrowScreen()) {
+  if (
+    isNarrowScreen()
+  ) {
 
     let buttonW =
       constrain(
         (
           width -
-          24 -
-          gap * 3
-        ) / 4,
-        85,
-        145
+          20 -
+          gap * 4
+        ) /
+        5,
+        72,
+        125
       );
 
 
     let totalW =
-      buttonW * 4 +
-      gap * 3;
+      buttonW * 5 +
+      gap * 4;
 
 
     let firstX =
@@ -7876,13 +7854,12 @@ function getGameControlLayout() {
 
 
     return {
-
       y:
         highVisibility
           ? 130
           : 115,
 
-      buttonW: buttonW,
+      buttonW,
 
       buttonH:
         highVisibility
@@ -7892,83 +7869,58 @@ function getGameControlLayout() {
       backX:
         firstX,
 
-      pauseX:
+      soundX:
         firstX +
         (
           buttonW +
           gap
         ),
 
-      helpX:
+      pauseX:
         firstX +
         (
           buttonW +
           gap
         ) * 2,
 
+      helpX:
+        firstX +
+        (
+          buttonW +
+          gap
+        ) * 3,
+
       settingsX:
         firstX +
         (
           buttonW +
           gap
-        ) * 3
+        ) * 4
     };
   }
 
 
-  // FULL / WIDE SCREEN
-  let buttonW =
-    highVisibility
-      ? 145
-      : 130;
-
-
-  let totalW =
-    buttonW * 4 +
-    gap * 3;
-
-
-  let firstX =
-    width / 2 -
-    totalW / 2 +
-    buttonW / 2;
-
-
   return {
-
     y:
       highVisibility
         ? 112
         : 105,
 
-    buttonW: buttonW,
+    buttonW:
+      highVisibility
+        ? 125
+        : 108,
 
     buttonH:
       highVisibility
         ? 46
-        : 42,
+        : 38,
 
-    backX:
-      firstX,
-
-    pauseX:
-      firstX +
-      buttonW +
-      gap,
-
-    helpX:
-      firstX +
-      (
-        buttonW +
-        gap
-      ) * 2,
-
-    settingsX:
-      firstX +
-      (
-        buttonW +
-        gap
-      ) * 3
+    backX: 65,
+    soundX: 185,
+    pauseX: 305,
+    helpX: 425,
+    settingsX: 555
   };
 }
 
@@ -7986,6 +7938,18 @@ function drawGameControls() {
     layout.buttonH,
     "← Back",
     false
+  );
+
+
+  drawSmallControlButton(
+    layout.soundX,
+    layout.y,
+    layout.buttonW,
+    layout.buttonH,
+    soundEnabled
+      ? "Sound: ON"
+      : "Sound: OFF",
+    soundEnabled
   );
 
 
@@ -10265,6 +10229,22 @@ function handlePointerPressed(
     gameState ===
     "instructions"
   ) {
+
+    if (
+      pointInsideDifficulty(
+        px,
+        py,
+        "easy"
+      )
+    ) {
+
+      difficulty =
+        "easy";
+
+      createGame();
+
+      return;
+    }
 
 
     if (
