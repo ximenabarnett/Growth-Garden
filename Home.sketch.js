@@ -1663,12 +1663,12 @@ function handleHomeClick(x, y) {
   }
 
   if (inside(x, y, 305, 145, 190, 55)) {
-    window.location.href = "Tap_Flower/index.html";
+    window.location.href = "Tap-the-Flower/index.html";
     return;
   }
 
   if (inside(x, y, 105, 215, 190, 55)) {
-    window.location.href = "Harvest_Fruit/index.html";
+    window.location.href = "Harvest-the-Fruit/index.html";
     return;
   }
 
